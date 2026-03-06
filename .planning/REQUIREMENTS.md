@@ -43,11 +43,11 @@
 
 ### CLI
 
-- [ ] **CLI-01**: User can run `python describe.py <dashboard.json>` to process a single dashboard and print to stdout
-- [ ] **CLI-02**: User can run `python describe.py <dashboard.json> -o <output.md>` to save to a file
-- [ ] **CLI-03**: User can run `python describe.py <directory/> -o <output-dir/>` to process all dashboards in a directory
-- [ ] **CLI-04**: CLI displays Rich progress output during processing: per-row processing with checkmarks and panel counts
-- [ ] **CLI-05**: CLI prints summary on completion: dashboard title, panel count, API call count, output path
+- [x] **CLI-01**: User can run `python describe.py <dashboard.json>` to process a single dashboard and print to stdout
+- [x] **CLI-02**: User can run `python describe.py <dashboard.json> -o <output.md>` to save to a file
+- [x] **CLI-03**: User can run `python describe.py <directory/> -o <output-dir/>` to process all dashboards in a directory
+- [x] **CLI-04**: CLI displays Rich progress output during processing: per-row processing with checkmarks and panel counts
+- [x] **CLI-05**: CLI prints summary on completion: dashboard title, panel count, API call count, output path
 
 ### Portfolio / Repo Quality
 
@@ -116,11 +116,11 @@
 | REND-03 | Phase 2 | Complete |
 | REND-04 | Phase 2 | Complete |
 | REND-05 | Phase 2 | Complete |
-| CLI-01 | Phase 2 | Pending |
-| CLI-02 | Phase 2 | Pending |
-| CLI-03 | Phase 2 | Pending |
-| CLI-04 | Phase 2 | Pending |
-| CLI-05 | Phase 2 | Pending |
+| CLI-01 | Phase 2 | Complete |
+| CLI-02 | Phase 2 | Complete |
+| CLI-03 | Phase 2 | Complete |
+| CLI-04 | Phase 2 | Complete |
+| CLI-05 | Phase 2 | Complete |
 | PORT-01 | Phase 3 | Pending |
 | PORT-02 | Phase 3 | Pending |
 | PORT-03 | Phase 3 | Pending |
