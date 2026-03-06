@@ -7,18 +7,18 @@
 
 ### Parser
 
-- [ ] **PARSE-01**: Tool parses Grafana dashboard JSON in modern format (`panels[]` at root level, Grafana v5+)
-- [ ] **PARSE-02**: Tool parses Grafana dashboard JSON in legacy format (`rows[].panels[]` nested structure)
-- [ ] **PARSE-03**: Tool recurses into `row.panels[]` for collapsed rows (does not silently drop panels)
-- [ ] **PARSE-04**: Tool extracts dashboard metadata: title, description, tags, time range, refresh interval
-- [ ] **PARSE-05**: Tool extracts template variables: name, type, query, datasource
-- [ ] **PARSE-06**: Tool extracts panel fields: title, type, description, gridPos, datasource
-- [ ] **PARSE-07**: Tool extracts panel queries: PromQL/LogQL expressions (expr), legendFormat, refId
-- [ ] **PARSE-08**: Tool extracts panel field config: thresholds (color + value), unit, min/max
-- [ ] **PARSE-09**: Tool normalizes datasource field regardless of format (string vs `{type, uid}` object)
-- [ ] **PARSE-10**: Tool handles missing/optional fields gracefully without crashing (no thresholds, empty targets, empty descriptions)
-- [ ] **PARSE-11**: Tool identifies and skips `type: "row"` panels (section headers) and `type: "text"` panels (info panels), treating them as structural elements
-- [ ] **PARSE-12**: Tool outputs graceful fallback message for unsupported/exotic plugin panel types
+- [x] **PARSE-01**: Tool parses Grafana dashboard JSON in modern format (`panels[]` at root level, Grafana v5+)
+- [x] **PARSE-02**: Tool parses Grafana dashboard JSON in legacy format (`rows[].panels[]` nested structure)
+- [x] **PARSE-03**: Tool recurses into `row.panels[]` for collapsed rows (does not silently drop panels)
+- [x] **PARSE-04**: Tool extracts dashboard metadata: title, description, tags, time range, refresh interval
+- [x] **PARSE-05**: Tool extracts template variables: name, type, query, datasource
+- [x] **PARSE-06**: Tool extracts panel fields: title, type, description, gridPos, datasource
+- [x] **PARSE-07**: Tool extracts panel queries: PromQL/LogQL expressions (expr), legendFormat, refId
+- [x] **PARSE-08**: Tool extracts panel field config: thresholds (color + value), unit, min/max
+- [x] **PARSE-09**: Tool normalizes datasource field regardless of format (string vs `{type, uid}` object)
+- [x] **PARSE-10**: Tool handles missing/optional fields gracefully without crashing (no thresholds, empty targets, empty descriptions)
+- [x] **PARSE-11**: Tool identifies and skips `type: "row"` panels (section headers) and `type: "text"` panels (info panels), treating them as structural elements
+- [x] **PARSE-12**: Tool outputs graceful fallback message for unsupported/exotic plugin panel types
 
 ### AI Generation
 
@@ -89,18 +89,18 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PARSE-01 | Phase 1 | Pending |
-| PARSE-02 | Phase 1 | Pending |
-| PARSE-03 | Phase 1 | Pending |
-| PARSE-04 | Phase 1 | Pending |
-| PARSE-05 | Phase 1 | Pending |
-| PARSE-06 | Phase 1 | Pending |
-| PARSE-07 | Phase 1 | Pending |
-| PARSE-08 | Phase 1 | Pending |
-| PARSE-09 | Phase 1 | Pending |
-| PARSE-10 | Phase 1 | Pending |
-| PARSE-11 | Phase 1 | Pending |
-| PARSE-12 | Phase 1 | Pending |
+| PARSE-01 | Phase 1 | Complete |
+| PARSE-02 | Phase 1 | Complete |
+| PARSE-03 | Phase 1 | Complete |
+| PARSE-04 | Phase 1 | Complete |
+| PARSE-05 | Phase 1 | Complete |
+| PARSE-06 | Phase 1 | Complete |
+| PARSE-07 | Phase 1 | Complete |
+| PARSE-08 | Phase 1 | Complete |
+| PARSE-09 | Phase 1 | Complete |
+| PARSE-10 | Phase 1 | Complete |
+| PARSE-11 | Phase 1 | Complete |
+| PARSE-12 | Phase 1 | Complete |
 | AI-01 | Phase 2 | Pending |
 | AI-02 | Phase 2 | Pending |
 | AI-03 | Phase 2 | Pending |

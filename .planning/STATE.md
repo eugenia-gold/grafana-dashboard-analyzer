@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-parser-and-domain-models/01-01-PLAN.md
-last_updated: "2026-03-06T17:03:08.737Z"
-last_activity: 2026-03-06 — Roadmap created
+stopped_at: Completed 01-parser-and-domain-models/01-02-PLAN.md
+last_updated: "2026-03-06T17:20:00.000Z"
+last_activity: 2026-03-06 — Plan 01-02 completed (domain models)
 progress:
   total_phases: 3
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -26,9 +26,9 @@ See: .planning/PROJECT.md (updated 2026-03-06)
 ## Current Position
 
 Phase: 1 of 3 (Parser and Domain Models)
-Plan: 1 of 3 in current phase (01-01 complete)
+Plan: 2 of 3 in current phase (01-02 complete)
 Status: In progress
-Last activity: 2026-03-06 — Plan 01-01 completed
+Last activity: 2026-03-06 — Plan 01-02 completed (8 Pydantic domain models)
 
 Progress: [███░░░░░░░] 33%
 
@@ -63,6 +63,8 @@ Recent decisions affecting current work:
 - JSON output format from Claude: structured Pydantic responses prevent panel ID mismatch
 - Pre-generated sample output in repo: reviewers evaluate quality without API key
 - [Phase 01-parser-and-domain-models]: Tests import from dashboard_describer.parser and dashboard_describer.models — module paths established for Plans 02 and 03
+- [Phase 01-02]: Frozen Pydantic v2 models raise ValidationError (not TypeError) — accepted as equivalent immutability guarantee
+- [Phase 01-02]: unit/min/max/thresholds are flat Optional fields populated by parser (Plan 03), not extracted by model validators
 
 ### Pending Todos
 
@@ -75,6 +77,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-06T17:03:08.735Z
-Stopped at: Completed 01-parser-and-domain-models/01-01-PLAN.md
+Last session: 2026-03-06T17:20:00.000Z
+Stopped at: Completed 01-parser-and-domain-models/01-02-PLAN.md
 Resume file: None
