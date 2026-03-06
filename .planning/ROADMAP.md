@@ -38,7 +38,13 @@ Plans:
   3. A 20-panel dashboard completes in 4–6 total API calls (row-level batching, not one call per panel)
   4. CLI displays Rich progress with per-row status and prints a completion summary with panel count and API call count
   5. Running against a dashboard with no row structure, or a row with >10 panels, does not error or produce a single oversized API call
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — Wave 0 scaffolds: test stubs (xfail), conftest fixtures, simple_dashboard.json fixture, requirements.txt updated
+- [ ] 02-02-PLAN.md — AI client: Pydantic response schemas, _chunk_row(), prompt builders, AIClient with tenacity retry
+- [ ] 02-03-PLAN.md — Renderer: render_guide() pure function producing structured markdown from DashboardModel + AI responses
+- [ ] 02-04-PLAN.md — CLI entrypoint: describe.py with Click, Rich progress (stderr), file/directory output modes, .env.example
 
 ### Phase 3: Portfolio Artifacts
 **Goal**: A reviewer without an API key can open one markdown file and immediately assess the quality of the tool's output
@@ -55,5 +61,5 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Parser and Domain Models | 3/3 | Complete   | 2026-03-06 |
-| 2. AI Generation, Renderer, and CLI | 0/? | Not started | - |
+| 2. AI Generation, Renderer, and CLI | 0/4 | Not started | - |
 | 3. Portfolio Artifacts | 0/? | Not started | - |
