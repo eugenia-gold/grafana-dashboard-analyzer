@@ -1,0 +1,131 @@
+{
+  "title": "Test Dashboard",
+  "time": {"from": "now-1h", "to": "now"},
+  "refresh": "30s",
+  "templating": {
+    "list": [
+      {
+        "name": "namespace",
+        "type": "query",
+        "query": "label_values(kube_pod_info, namespace)",
+        "datasource": "Prometheus"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 10,
+      "title": "CPU & Memory",
+      "type": "row",
+      "collapsed": false,
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 1}
+    },
+    {
+      "id": 1,
+      "title": "CPU Usage",
+      "type": "stat",
+      "gridPos": {"x": 0, "y": 1, "w": 8, "h": 4},
+      "datasource": "Prometheus",
+      "targets": [
+        {"refId": "A", "expr": "rate(cpu_usage_total[5m])", "legendFormat": "{{pod}}"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "red", "value": 80}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Memory Usage",
+      "type": "timeseries",
+      "gridPos": {"x": 8, "y": 1, "w": 8, "h": 4},
+      "datasource": "Prometheus",
+      "targets": [
+        {"refId": "A", "expr": "container_memory_working_set_bytes", "legendFormat": "{{pod}}"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 500000000},
+              {"color": "red", "value": 1000000000}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "CPU Throttling",
+      "type": "stat",
+      "gridPos": {"x": 16, "y": 1, "w": 8, "h": 4},
+      "datasource": "Prometheus",
+      "targets": [
+        {"refId": "A", "expr": "rate(container_cpu_cfs_throttled_seconds_total[5m])", "legendFormat": "{{pod}}"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "red", "value": 25}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 20,
+      "title": "Network",
+      "type": "row",
+      "collapsed": false,
+      "gridPos": {"x": 0, "y": 5, "w": 24, "h": 1}
+    },
+    {
+      "id": 4,
+      "title": "Network In",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 6, "w": 8, "h": 4},
+      "datasource": "Prometheus",
+      "targets": [
+        {"refId": "A", "expr": "rate(container_network_receive_bytes_total[5m])", "legendFormat": "{{pod}}"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "Bps"}}
+    },
+    {
+      "id": 5,
+      "title": "Network Out",
+      "type": "timeseries",
+      "gridPos": {"x": 8, "y": 6, "w": 8, "h": 4},
+      "datasource": "Prometheus",
+      "targets": [
+        {"refId": "A", "expr": "rate(container_network_transmit_bytes_total[5m])", "legendFormat": "{{pod}}"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "Bps"}}
+    },
+    {
+      "id": 6,
+      "title": "Network Errors",
+      "type": "timeseries",
+      "gridPos": {"x": 16, "y": 6, "w": 8, "h": 4},
+      "datasource": "Prometheus",
+      "targets": [
+        {"refId": "A", "expr": "rate(container_network_receive_errors_total[5m])", "legendFormat": "{{pod}}"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short"}}
+    }
+  ]
+}
