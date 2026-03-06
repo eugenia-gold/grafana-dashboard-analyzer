@@ -21,7 +21,12 @@ Build a Python CLI tool in three phases: first a reliable parser that handles al
   2. Panels inside collapsed rows appear in parser output alongside top-level panels — none are missing
   3. Dashboards with missing thresholds, empty targets, or string-format datasources parse without KeyError or AttributeError
   4. Parser correctly identifies and skips `type: "row"` and `type: "text"` panels, and returns a graceful fallback message for unsupported panel types
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Test scaffold: fixtures, conftest, 12 test stubs, requirements.txt
+- [ ] 01-02-PLAN.md — Domain models: all Pydantic v2 frozen model classes in models.py
+- [ ] 01-03-PLAN.md — Parser logic: parse_dashboard() and helpers in parser.py, all 12 tests green
 
 ### Phase 2: AI Generation, Renderer, and CLI
 **Goal**: A user can run one command and receive a structured markdown guide where every panel has specific, operationally useful descriptions
@@ -49,6 +54,6 @@ Build a Python CLI tool in three phases: first a reliable parser that handles al
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Parser and Domain Models | 0/? | Not started | - |
+| 1. Parser and Domain Models | 1/3 | In Progress|  |
 | 2. AI Generation, Renderer, and CLI | 0/? | Not started | - |
 | 3. Portfolio Artifacts | 0/? | Not started | - |
