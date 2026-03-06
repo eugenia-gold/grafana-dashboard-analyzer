@@ -51,12 +51,12 @@
 
 ### Portfolio / Repo Quality
 
-- [ ] **PORT-01**: Repo includes 3 sample Kubernetes dashboards under `sample_dashboards/` (k8s-views-global.json, k8s-views-pods.json, k8s-system-api-server.json)
+- [x] **PORT-01**: Repo includes 3 sample Kubernetes dashboards under `sample_dashboards/` (k8s-views-global.json, k8s-views-pods.json, k8s-system-api-server.json)
 - [ ] **PORT-02**: Repo includes pre-generated `output/k8s-views-global-guide.md` viewable without an API key
-- [ ] **PORT-03**: README includes product story ("Why I Built This"), demo output snippet, how it works, and product learnings
-- [ ] **PORT-04**: README "Product Learnings" section covers: PromQL accuracy tradeoffs, batching as product design, "when to worry" as highest-value output, template variable documentation gap
-- [ ] **PORT-05**: Repo includes `.env.example` with `ANTHROPIC_API_KEY=your-key-here`
-- [ ] **PORT-06**: Repo includes `requirements.txt` with anthropic, click, rich (and supporting libraries)
+- [x] **PORT-03**: README includes product story ("Why I Built This"), demo output snippet, how it works, and product learnings
+- [x] **PORT-04**: README "Product Learnings" section covers: PromQL accuracy tradeoffs, batching as product design, "when to worry" as highest-value output, template variable documentation gap
+- [x] **PORT-05**: Repo includes `.env.example` with `ANTHROPIC_API_KEY=your-key-here`
+- [x] **PORT-06**: Repo includes `requirements.txt` with anthropic, click, rich (and supporting libraries)
 
 ## v2 Requirements
 
@@ -121,12 +121,12 @@
 | CLI-03 | Phase 2 | Complete |
 | CLI-04 | Phase 2 | Complete |
 | CLI-05 | Phase 2 | Complete |
-| PORT-01 | Phase 3 | Pending |
+| PORT-01 | Phase 3 | Complete |
 | PORT-02 | Phase 3 | Pending |
-| PORT-03 | Phase 3 | Pending |
-| PORT-04 | Phase 3 | Pending |
-| PORT-05 | Phase 3 | Pending |
-| PORT-06 | Phase 3 | Pending |
+| PORT-03 | Phase 3 | Complete |
+| PORT-04 | Phase 3 | Complete |
+| PORT-05 | Phase 3 | Complete |
+| PORT-06 | Phase 3 | Complete |
 
 **Coverage:**
 - v1 requirements: 36 total

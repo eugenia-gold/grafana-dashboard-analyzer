@@ -54,7 +54,12 @@ Plans:
   1. `output/k8s-views-global-guide.md` exists in the repo and every panel section contains specific metric names and threshold values
   2. README includes a demo output snippet, a "Why I Built This" product story, and a "Product Learnings" section covering PromQL accuracy tradeoffs and batching as a product design decision
   3. Repo is runnable from a fresh clone: `pip install -r requirements.txt`, copy `.env.example` to `.env`, and the CLI produces output
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Sample dashboards (PORT-01), .env.example (PORT-05), requirements.txt verification (PORT-06)
+- [ ] 03-02-PLAN.md — README rewrite with product story and Product Learnings (PORT-03, PORT-04)
+- [ ] 03-03-PLAN.md — Generate and commit output/k8s-views-global-guide.md (PORT-02)
 
 ## Progress
 
@@ -62,4 +67,4 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Parser and Domain Models | 3/3 | Complete   | 2026-03-06 |
 | 2. AI Generation, Renderer, and CLI | 3/4 | In Progress|  |
-| 3. Portfolio Artifacts | 0/? | Not started | - |
+| 3. Portfolio Artifacts | 2/3 | In Progress|  |

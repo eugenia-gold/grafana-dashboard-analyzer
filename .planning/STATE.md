@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-ai-generation-renderer-and-cli/02-04-PLAN.md
-last_updated: "2026-03-06T20:49:53.064Z"
+stopped_at: Completed 03-portfolio-artifacts/03-01-PLAN.md
+last_updated: "2026-03-06T21:02:10.634Z"
 last_activity: 2026-03-06 — Plan 01-02 completed (8 Pydantic domain models)
 progress:
   total_phases: 3
   completed_phases: 2
-  total_plans: 7
-  completed_plans: 7
+  total_plans: 10
+  completed_plans: 9
   percent: 33
 ---
 
@@ -55,6 +55,8 @@ Progress: [███░░░░░░░] 33%
 | Phase 02-ai-generation-renderer-and-cli P03 | 10 | 1 tasks | 2 files |
 | Phase 02-ai-generation-renderer-and-cli P01 | 525714 | 2 tasks | 4 files |
 | Phase 02-ai-generation-renderer-and-cli P04 | 900 | 1 tasks | 3 files |
+| Phase 03-portfolio-artifacts P02 | 300 | 1 tasks | 1 files |
+| Phase 03-portfolio-artifacts P01 | 31525510 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -77,6 +79,9 @@ Recent decisions affecting current work:
 - [Phase 02-01]: Created test_cli.py with xfail stubs since describe.py not yet implemented
 - [Phase 02-ai-generation-renderer-and-cli]: Updated test_cli.py to use CliRunner + mock AIClient instead of subprocess with fake key — subprocess approach would always fail with auth error
 - [Phase 02-ai-generation-renderer-and-cli]: Console(stderr=True) at module level in describe.py routes all Rich output to stderr; click.echo for stdout markdown
+- [Phase 03-portfolio-artifacts]: Demo snippet based on renderer.py output structure (CPU Usage panel with thresholds)
+- [Phase 03-portfolio-artifacts]: Product Learnings written as prose paragraphs to target engineering judgment evaluation
+- [Phase 03-portfolio-artifacts]: Parser query field coercion: when Grafana exports variable query as dict, extract inner string — modern Grafana format handled transparently
 
 ### Pending Todos
 
@@ -89,6 +94,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-06T20:47:25.514Z
-Stopped at: Completed 02-ai-generation-renderer-and-cli/02-04-PLAN.md
+Last session: 2026-03-06T21:02:10.632Z
+Stopped at: Completed 03-portfolio-artifacts/03-01-PLAN.md
 Resume file: None
