@@ -22,16 +22,16 @@
 
 ### AI Generation
 
-- [ ] **AI-01**: Tool batches panels by row/section for Claude API calls (3-8 panels per batch, not one call per panel)
-- [ ] **AI-02**: Tool generates per-panel "what it shows" description explaining the PromQL query in plain language
-- [ ] **AI-03**: Tool generates per-panel "when to worry" guidance based on metric, thresholds, and SRE domain knowledge
-- [ ] **AI-04**: Tool generates per-panel "thresholds explained" when thresholds are present (what each color/level means)
-- [ ] **AI-05**: Tool generates dashboard overview: purpose, data source, refresh rate, default time range
-- [ ] **AI-06**: Tool generates "How Panels Relate" section describing cross-panel connections and patterns
-- [ ] **AI-07**: Tool generates "Quick Reference: What to Check During an Incident" cheat sheet
-- [ ] **AI-08**: Tool generates AI-generated "Purpose" description for each template variable
-- [ ] **AI-09**: Claude responses use structured JSON output (schema-enforced) so panel descriptions map reliably back to correct panels
-- [ ] **AI-10**: All Claude API calls wrapped with tenacity retry logic for rate limit (429/529) errors
+- [x] **AI-01**: Tool batches panels by row/section for Claude API calls (3-8 panels per batch, not one call per panel)
+- [x] **AI-02**: Tool generates per-panel "what it shows" description explaining the PromQL query in plain language
+- [x] **AI-03**: Tool generates per-panel "when to worry" guidance based on metric, thresholds, and SRE domain knowledge
+- [x] **AI-04**: Tool generates per-panel "thresholds explained" when thresholds are present (what each color/level means)
+- [x] **AI-05**: Tool generates dashboard overview: purpose, data source, refresh rate, default time range
+- [x] **AI-06**: Tool generates "How Panels Relate" section describing cross-panel connections and patterns
+- [x] **AI-07**: Tool generates "Quick Reference: What to Check During an Incident" cheat sheet
+- [x] **AI-08**: Tool generates AI-generated "Purpose" description for each template variable
+- [x] **AI-09**: Claude responses use structured JSON output (schema-enforced) so panel descriptions map reliably back to correct panels
+- [x] **AI-10**: All Claude API calls wrapped with tenacity retry logic for rate limit (429/529) errors
 
 ### Renderer
 
@@ -101,16 +101,16 @@
 | PARSE-10 | Phase 1 | Complete |
 | PARSE-11 | Phase 1 | Complete |
 | PARSE-12 | Phase 1 | Complete |
-| AI-01 | Phase 2 | Pending |
-| AI-02 | Phase 2 | Pending |
-| AI-03 | Phase 2 | Pending |
-| AI-04 | Phase 2 | Pending |
-| AI-05 | Phase 2 | Pending |
-| AI-06 | Phase 2 | Pending |
-| AI-07 | Phase 2 | Pending |
-| AI-08 | Phase 2 | Pending |
-| AI-09 | Phase 2 | Pending |
-| AI-10 | Phase 2 | Pending |
+| AI-01 | Phase 2 | Complete |
+| AI-02 | Phase 2 | Complete |
+| AI-03 | Phase 2 | Complete |
+| AI-04 | Phase 2 | Complete |
+| AI-05 | Phase 2 | Complete |
+| AI-06 | Phase 2 | Complete |
+| AI-07 | Phase 2 | Complete |
+| AI-08 | Phase 2 | Complete |
+| AI-09 | Phase 2 | Complete |
+| AI-10 | Phase 2 | Complete |
 | REND-01 | Phase 2 | Complete |
 | REND-02 | Phase 2 | Complete |
 | REND-03 | Phase 2 | Complete |

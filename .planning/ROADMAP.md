@@ -61,5 +61,5 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Parser and Domain Models | 3/3 | Complete   | 2026-03-06 |
-| 2. AI Generation, Renderer, and CLI | 0/4 | Not started | - |
+| 2. AI Generation, Renderer, and CLI | 3/4 | In Progress|  |
 | 3. Portfolio Artifacts | 0/? | Not started | - |

@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-ai-generation-renderer-and-cli/02-03-PLAN.md
-last_updated: "2026-03-06T17:59:21.206Z"
+stopped_at: Completed 02-ai-generation-renderer-and-cli/02-01-PLAN.md
+last_updated: "2026-03-06T17:59:52.300Z"
 last_activity: 2026-03-06 — Plan 01-02 completed (8 Pydantic domain models)
 progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 7
-  completed_plans: 4
+  completed_plans: 6
   percent: 33
 ---
 
@@ -53,6 +53,7 @@ Progress: [███░░░░░░░] 33%
 | Phase 01-parser-and-domain-models P01 | 525673 | 2 tasks | 10 files |
 | Phase 01-parser-and-domain-models P03 | 10 | 1 tasks | 1 files |
 | Phase 02-ai-generation-renderer-and-cli P03 | 10 | 1 tasks | 2 files |
+| Phase 02-ai-generation-renderer-and-cli P01 | 525714 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,10 @@ Recent decisions affecting current work:
 - [Phase 01-02]: unit/min/max/thresholds are flat Optional fields populated by parser (Plan 03), not extracted by model validators
 - [Phase 01-parser-and-domain-models]: Legacy rows[] format takes priority over panels[] when both present in parser
 - [Phase 02-ai-generation-renderer-and-cli]: Used TYPE_CHECKING guard so renderer.py imports ai_client types only for static analysis, avoiding circular imports at runtime
+- [Phase 02-ai-generation-renderer-and-cli]: GA path (messages.parse) tried first; AttributeError falls back to beta SDK — keeps code forward-compatible
+- [Phase 02-ai-generation-renderer-and-cli]: _chunk_row returns [] for empty panels (not [[]]) — avoids spurious empty API calls
+- [Phase 02-01]: Reused existing test_ai_client.py and test_renderer.py rather than replacing with stubs
+- [Phase 02-01]: Created test_cli.py with xfail stubs since describe.py not yet implemented
 
 ### Pending Todos
 
@@ -81,6 +86,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-06T17:59:21.204Z
-Stopped at: Completed 02-ai-generation-renderer-and-cli/02-03-PLAN.md
+Last session: 2026-03-06T17:59:52.298Z
+Stopped at: Completed 02-ai-generation-renderer-and-cli/02-01-PLAN.md
 Resume file: None
