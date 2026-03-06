@@ -8,50 +8,52 @@ SREs can understand a dashboard on day one without knowing PromQL.
 
 ## Demo Output
 
-The following is an excerpt from the generated guide for the Kubernetes Views Global dashboard.
+The following is an excerpt from the generated guide for the Kubernetes / Views / Pods dashboard.
 Full output: `output/k8s-views-global-guide.md`
 
 ```markdown
-## CPU / Memory
+## Resources
 
 ### How Panels Relate
 
-The three panels in this row work together to surface resource saturation. CPU Usage tracks
-instantaneous consumption; CPU Throttling identifies processes hitting cgroup limits even when
-average usage looks healthy; Memory Usage confirms whether high CPU is co-located with memory
-pressure, which would indicate a node-level resource crisis rather than an isolated workload spike.
+The four gauge panels give instant aggregate health signals across all selected pods: CPU vs
+requests, CPU vs limits, RAM vs requests, and RAM vs limits. When any gauge turns yellow or
+red, the 'Resources by container' table identifies which specific containers are responsible by
+showing raw allocated versus consumed values side by side. The two percentage time series then
+reveal the historical trend — whether the problem is new, growing, or periodic — while the raw
+CPU time series provides absolute consumption context to distinguish whether a high-percentage
+alarm is due to genuine heavy load or simply under-configured requests/limits.
 
-### Panel 1: CPU Usage (%)
+### Panel 39: Total pod CPU Requests usage
 **Type:** gauge
-**Query:** `100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)`
+**Query:** `sum(rate(container_cpu_usage_seconds_total{namespace="$namespace", pod=~"$pod", image!="", cluster="$cluster"}[$__rate_interval])) / sum(kube_pod_container_resource_requests{namespace="$namespace", pod=~"$pod", resource="cpu", job=~"$job", cluster="$cluster"})`
 
-**What It Shows:** Percentage of CPU time spent on non-idle work across all cores, averaged per
-node. Derived from the node_cpu_seconds_total counter using a 5-minute rate window.
+**What It Shows:** Shows the percentage of CPU actually consumed by all selected pods combined,
+divided by the total CPU cores they have requested. A value of 0.5 means the pods are using 50%
+of their requested CPU allocation.
 
-**When to Worry:** If the gauge turns red (>80%), the node is under sustained CPU pressure.
-Values above 90% for more than two consecutive scrape intervals typically precede OOM kills or
-scheduling latency. Investigate which namespace is contributing via the companion Namespace CPU
-breakdown dashboard.
+**When to Worry:** Investigate at 60% (yellow): pods are consuming most of their requested CPU
+and may soon be throttled or unable to handle load spikes. At 75% (red) the pods are critically
+close to exhausting their CPU requests; consider increasing requests or scaling out.
 
-**Thresholds:** Green (<60%) — normal load; Yellow (60–80%) — elevated, watch for trend;
-Red (>80%) — high, investigate immediately.
+**Thresholds:** Green below 60%: healthy headroom. Yellow at 60%: elevated usage, monitor
+closely. Red at 75%: critical — pods are nearly at their requested CPU ceiling.
 
 ---
 
-### Panel 2: CPU Throttling (%)
-**Type:** timeseries
-**Query:** `rate(container_cpu_cfs_throttled_seconds_total[5m]) / rate(container_cpu_cfs_periods_total[5m])`
+### Panel 40: Total pod RAM Requests usage
+**Type:** gauge
+**Query:** `sum(container_memory_working_set_bytes{namespace="$namespace", pod=~"$pod", image!="", cluster="$cluster"}) / sum(kube_pod_container_resource_requests{namespace="$namespace", pod=~"$pod", resource="memory", job=~"$job", cluster="$cluster"})`
 
-**What It Shows:** Fraction of CPU scheduling periods where a container was throttled by its
-cgroup CPU limit. A container can show 10% CPU usage and 80% throttling simultaneously if its
-limit is set too low.
+**What It Shows:** Shows what percentage of requested memory is actually being used, measured
+as the working set bytes of all selected pods divided by their total memory requests.
 
-**When to Worry:** Any sustained throttling above 25% on a latency-sensitive service warrants
-a limit increase. Throttling is invisible in aggregate CPU graphs — this panel exists precisely
-to surface what average usage hides.
+**When to Worry:** At 80% (yellow) pods are consuming most of the memory they asked for —
+review whether requests are appropriately sized. At 99% (red) pods are nearly out of their
+requested memory budget; OOMKill risk is very high and immediate action is needed.
 
-**Thresholds:** Green (<10%) — acceptable; Yellow (10–25%) — review limits; Red (>25%) —
-limits are constraining the workload.
+**Thresholds:** Blue below 80%: normal operation. Yellow at 80%: high memory pressure relative
+to requests. Red at 99%: critical — pods are on the verge of being OOM-killed.
 ```
 
 ---
