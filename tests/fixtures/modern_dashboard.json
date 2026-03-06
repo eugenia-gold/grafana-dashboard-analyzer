@@ -1,0 +1,97 @@
+{
+  "title": "Test Dashboard",
+  "description": "A test dashboard",
+  "tags": ["kubernetes", "test"],
+  "time": {"from": "now-1h", "to": "now"},
+  "refresh": "30s",
+  "templating": {
+    "list": [
+      {
+        "name": "namespace",
+        "type": "query",
+        "query": "label_values(kube_pod_info, namespace)",
+        "datasource": "Prometheus"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "CPU Usage",
+      "description": "Pod CPU usage over time",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(container_cpu_usage_seconds_total[5m]))",
+          "legendFormat": "{{pod}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 0.7},
+              {"color": "red", "value": 0.9}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Pod Count",
+      "description": "",
+      "gridPos": {"x": 12, "y": 0, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "abc123"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count(kube_pod_info)",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "text",
+      "title": "Info Panel",
+      "gridPos": {"x": 0, "y": 8, "w": 24, "h": 2},
+      "options": {"content": "This is a text panel."}
+    },
+    {
+      "id": 4,
+      "type": "piechart",
+      "title": "Namespace Distribution",
+      "gridPos": {"x": 0, "y": 10, "w": 12, "h": 8},
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (namespace) (kube_pod_info)",
+          "legendFormat": "{{namespace}}"
+        }
+      ],
+      "fieldConfig": {"defaults": {}}
+    }
+  ]
+}

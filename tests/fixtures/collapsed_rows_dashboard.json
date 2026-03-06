@@ -1,0 +1,43 @@
+{
+  "title": "Collapsed Rows Dashboard",
+  "tags": [],
+  "time": {"from": "now-1h", "to": "now"},
+  "refresh": "30s",
+  "templating": {"list": []},
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Open Row",
+      "collapsed": false,
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 1}
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Panel in Open Row",
+      "gridPos": {"x": 0, "y": 1, "w": 12, "h": 8},
+      "datasource": "Prometheus",
+      "targets": [{"refId": "A", "expr": "up", "legendFormat": ""}],
+      "fieldConfig": {"defaults": {}}
+    },
+    {
+      "id": 3,
+      "type": "row",
+      "title": "Collapsed Row",
+      "collapsed": true,
+      "gridPos": {"x": 0, "y": 9, "w": 24, "h": 1},
+      "panels": [
+        {
+          "id": 4,
+          "type": "stat",
+          "title": "Panel Inside Collapsed Row",
+          "gridPos": {"x": 0, "y": 10, "w": 12, "h": 4},
+          "datasource": "Prometheus",
+          "targets": [{"refId": "A", "expr": "up{job='kubelet'}", "legendFormat": ""}],
+          "fieldConfig": {"defaults": {"unit": "short"}}
+        }
+      ]
+    }
+  ]
+}
