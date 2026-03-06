@@ -161,10 +161,17 @@ def _parse_variables(raw_list: list) -> List[VariableModel]:
     """Parse templating list into VariableModel list."""
     result = []
     for v in raw_list:
+        raw_query = v.get("query")
+        # In modern Grafana, `query` may be a dict (e.g. {"query": "...", "qryType": 1})
+        # Extract the inner "query" string, or fall back to str() for safety.
+        if isinstance(raw_query, dict):
+            raw_query = raw_query.get("query", "")
+        elif raw_query is not None:
+            raw_query = str(raw_query)
         result.append(VariableModel(
             name=v.get("name", ""),
             type=v.get("type", "query"),
-            query=v.get("query"),
+            query=raw_query,
             datasource=v.get("datasource"),
         ))
     return result
